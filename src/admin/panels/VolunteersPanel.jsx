@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import databaseService from "../../services/databaseService";
 import { motion, AnimatePresence } from "framer-motion";
-import { assignVolunteerRole, verifyVolunteerAttendance } from "../../services/messageService";
+import { assignVolunteerRole, checkInVolunteer, checkOutVolunteer, verifyVolunteerAttendance } from "../../services/messageService";
 
 const VolunteersPanel = ({ volunteerApps, onApproveVolunteer, onRejectVolunteer, formatDate, EmptyState, onRefresh }) => {
 
@@ -98,6 +98,22 @@ const VolunteersPanel = ({ volunteerApps, onApproveVolunteer, onRejectVolunteer,
                             {app.checkInTime ? `Check-in: ${new Date(app.checkInTime).toLocaleString()}` : "Not checked in yet"}
                             {app.checkOutTime && ` | Check-out: ${new Date(app.checkOutTime).toLocaleString()}`}
                           </span>
+                          {!app.checkOutTime && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  await (app.checkInTime ? checkOutVolunteer(app.id) : checkInVolunteer(app.id));
+                                  onRefresh();
+                                } catch (err) {
+                                  alert(err.response?.data?.message || "Failed to update attendance");
+                                }
+                              }}
+                              className="text-[10px] font-black text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1 rounded-full border border-primary/20"
+                            >
+                              {app.checkInTime ? "Check Out" : "Check In"}
+                            </button>
+                          )}
                         </div>
 
                         {/* Hours & Verification */}

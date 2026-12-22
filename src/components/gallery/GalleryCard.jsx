@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { decodeText } from "../../utils";
 import { motion, useInView } from "framer-motion";
 import CursorReveal from "./CursorReveal";
 import { premiumEase } from "../../constants/motionVariants";
@@ -92,7 +93,7 @@ const GalleryCard = React.memo(function GalleryCard({
         />
 
         {/* Tags overlay — top-left */}
-        <div className="absolute top-4 left-4 flex flex-wrap gap-2 z-10 pointer-events-none">
+        <div className="absolute top-4 left-4 right-36 flex flex-wrap gap-2 z-10 pointer-events-none">
           {tags.map((tag) => (
             <motion.span
               key={tag}
@@ -119,7 +120,7 @@ const GalleryCard = React.memo(function GalleryCard({
           variants={textVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="absolute top-4 right-4 z-10 text-right pointer-events-none"
+          className="absolute top-4 right-4 max-w-[7.5rem] z-10 text-right pointer-events-none"
           style={{
             background: "rgba(0,0,0,0.55)",
             backdropFilter: "blur(12px)",
@@ -189,7 +190,7 @@ const GalleryCard = React.memo(function GalleryCard({
           className="text-sm leading-relaxed"
           style={{ color: "rgba(255,255,255,0.55)" }}
         >
-          {description}
+          {decodeText(description)}
         </motion.p>
 
         {/* Animated bottom line */}

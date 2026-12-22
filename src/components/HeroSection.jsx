@@ -162,10 +162,11 @@ const HeroSection = memo(function HeroSection() {
 
   // Helper function to extract and format live stats for dynamic cards
   const getDynamicImpactStat = (keyName, fallbackVal, fallbackLabel, fallbackDesc, fallbackIcon, iconColorClass) => {
-    const matched = impactData.find(
-      (item) => item.category?.toLowerCase() === keyName.toLowerCase() ||
-                item.icon?.toLowerCase() === keyName.toLowerCase()
-    );
+    // Admins name categories freely ("Liters of WATER"), so match on the keyword
+    const key = keyName.toLowerCase();
+    const matched =
+      impactData.find((item) => item.category?.toLowerCase() === key || item.icon?.toLowerCase() === key) ||
+      impactData.find((item) => item.category?.toLowerCase().includes(key));
     if (matched) {
       return {
         key: keyName,

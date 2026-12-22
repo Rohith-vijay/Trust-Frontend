@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { pageVariants, pageTransition } from "../constants/motionVariants";
@@ -19,6 +19,7 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [oauthHydrating, setOauthHydrating] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const oauthExchanged = useRef(false);
   const { login, oauthLogin } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -32,49 +33,23 @@ function Login() {
     if (oauthSuccess === "true") {
       setOauthHydrating(true);
 
-      const token = searchParams.get("token");
-      const oauthName = searchParams.get("name");
-      const oauthEmail = searchParams.get("email");
-      const oauthRole = searchParams.get("role");
+      if (oauthExchanged.current) return; // the refresh cookie is single-use
+      oauthExchanged.current = true;
 
-      if (token && oauthEmail) {
-        // Token was passed directly in the URL (cross-origin / Vercel deployment)
-        const userObj = {
-          name: oauthName || "",
-          email: oauthEmail,
-          role: oauthRole || "USER",
-        };
-        // Store the JWT token so future API requests include Authorization header
-        localStorage.setItem("trustcore_access_token", token);
-        oauthLogin(token, null, userObj);
-
-        // Clean the URL before navigating
-        if (oauthRole === "ADMIN") {
-          navigate("/admin", { replace: true });
-        } else if (oauthRole === "VOLUNTEER") {
-          navigate("/dashboard/volunteer", { replace: true });
-        } else if (oauthRole === "APPLICANT") {
-          navigate("/dashboard/applicant", { replace: true });
-        } else {
-          navigate("/dashboard", { replace: true });
-        }
-        return;
-      }
-
-      // Fallback: same-origin / localhost — cookies are available, fetch user via /auth/me
-      authService.getMe()
-        .then((userObj) => {
-          oauthLogin(null, null, userObj);
+      // Google sign-in leaves an HttpOnly cookie; exchange it for this tab's session
+      authService.refreshSession()
+        .then(({ token, user: userObj }) => {
+          oauthLogin(token, null, userObj);
           
           // Dynamic dashboard routing depending on roles
           if (userObj.role === "ADMIN") {
-            navigate("/admin");
+            navigate("/admin", { replace: true });
           } else if (userObj.role === "VOLUNTEER") {
-            navigate("/dashboard/volunteer");
+            navigate("/dashboard/volunteer", { replace: true });
           } else if (userObj.role === "APPLICANT") {
-            navigate("/dashboard/applicant");
+            navigate("/dashboard/applicant", { replace: true });
           } else {
-            navigate("/dashboard");
+            navigate("/dashboard", { replace: true });
           }
         })
         .catch((err) => {
@@ -187,15 +162,7 @@ function Login() {
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 disabled={loading}
-                 InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <AlternateEmailIcon color="action" />
-                    </InputAdornment>
-                  ),
-                  sx: { borderRadius: 3 }
-                }}
-                slotProps={{
+                 slotProps={{
                   input: {
                     startAdornment: (
                       <InputAdornment position="start">
@@ -216,37 +183,6 @@ function Login() {
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 disabled={loading}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <LockOutlinedIcon color="action" />
-                    </InputAdornment>
-                  ),
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton 
-                        onClick={(e) => {
-                          // Preserves input cursor position upon toggle
-                          const input = e.currentTarget.closest('.MuiInputBase-root')?.querySelector('input');
-                          const start = input?.selectionStart;
-                          const end = input?.selectionEnd;
-                          setShowPassword(!showPassword);
-                          setTimeout(() => {
-                            if (input && start !== null && end !== null) {
-                              input.focus();
-                              input.setSelectionRange(start, end);
-                            }
-                          }, 0);
-                        }} 
-                        edge="end" 
-                        disabled={loading}
-                      >
-                        {showPassword ? <VisibilityOff /> : <Visibility />}
-                      </IconButton>
-                    </InputAdornment>
-                  ),
-                  sx: { borderRadius: 3 }
-                }}
                 slotProps={{
                   input: {
                     startAdornment: (

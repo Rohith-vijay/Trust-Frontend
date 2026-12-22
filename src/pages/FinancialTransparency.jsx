@@ -64,7 +64,7 @@ function FinancialTransparency() {
             { icon: <AccountBalanceWalletIcon sx={{ fontSize: 32, color: "#F59E0B" }} />, title: "Annual Independent Audits", desc: "Our financial books are audited annually by certified Chartered Accountants, published publically." },
             { icon: <SecurityIcon sx={{ fontSize: 32, color: "#1E293B" }} />, title: "Razorpay Secure Processing", desc: "Zero financial card credentials are saved on our servers. Transactions are gated by Razorpay secure checkout." },
           ].map((seal, i) => (
-            <Grid item xs={12} md={4} key={i}>
+            <Grid size={{ xs: 12, md: 4 }} key={i}>
               <motion.div whileHover={{ y: -6 }} className="h-full">
                 <Card
                   elevation={0}
@@ -101,7 +101,7 @@ function FinancialTransparency() {
         <Grid container spacing={6} sx={{ maxWidth: "lg", mx: "auto", px: 3, alignItems: "center" }}>
           
           {/* Chart Left column: Responsive SVG Donut Chart */}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Card
               elevation={0}
               sx={{
@@ -187,7 +187,7 @@ function FinancialTransparency() {
           </Grid>
 
           {/* Allocation Details Right column */}
-          <Grid item xs={12} md={6} className="space-y-6">
+          <Grid size={{ xs: 12, md: 6 }} className="space-y-6">
             {financialData.map((data, idx) => (
               <motion.div
                 key={idx}

@@ -364,7 +364,7 @@ const AuditLogsPanel = () => {
         anchor="right"
         open={selectedLog !== null}
         onClose={() => setSelectedLog(null)}
-        PaperProps={{
+        slotProps={{ paper: {
           sx: { 
             width: { xs: "100%", sm: 520 }, 
             p: 4, 
@@ -373,7 +373,7 @@ const AuditLogsPanel = () => {
             borderLeft: "1px solid rgba(176, 122, 63, 0.15)",
             boxShadow: "-20px 0 40px rgba(0, 0, 0, 0.08)"
           },
-        }}
+        } }}
       >
         {selectedLog && (
           <div className="flex flex-col h-full space-y-6 select-text text-left">

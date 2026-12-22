@@ -7,6 +7,12 @@ const authService = {
     return response.data;
   },
 
+  // Exchange the HttpOnly refresh cookie for { token, user }
+  refreshSession: async () => {
+    const response = await api.post("/auth/refresh");
+    return response.data;
+  },
+
   // 1. Register a new user on the server
   register: async (name, email, password, role = "USER") => {
     const response = await api.post("/auth/register", { fullName: name, email, password, role });
@@ -69,4 +75,4 @@ const authService = {
   },
 };
 
-export default authService;
+export default authService;

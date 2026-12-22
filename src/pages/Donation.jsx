@@ -572,12 +572,12 @@ function Donation() {
 
                 {/* Receipt Grid */}
                 <Grid container spacing={4} className="mb-8">
-                  <Grid item xs={12} sm={6}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="caption" color="text.disabled" className="font-black uppercase tracking-wider block mb-1">Donor Details</Typography>
                     <Typography variant="subtitle2" sx={{ fontWeight: 800 }} className="text-gray-800">{successReceipt.donorName}</Typography>
                     <Typography variant="body2" color="text.secondary" className="font-semibold">{successReceipt.donorEmail}</Typography>
                   </Grid>
-                  <Grid item xs={12} sm={6}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
                     <Typography variant="caption" color="text.disabled" className="font-black uppercase tracking-wider block mb-1">Transaction Details</Typography>
                     <Typography variant="body2" className="font-semibold">
                       Payment ID: <span className="font-mono text-gray-800 font-bold">{successReceipt.transactionId}</span>
@@ -737,7 +737,7 @@ function Donation() {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     disabled={loading}
-                    InputProps={{ sx: { borderRadius: 3, fontWeight: 700 } }}
+                    slotProps={{ input: { sx: { borderRadius: 3, fontWeight: 700 } } }}
                   />
                 </div>
 
@@ -753,7 +753,7 @@ function Donation() {
                     value={eventId}
                     onChange={(e) => setEventId(e.target.value)}
                     disabled={loading}
-                    InputProps={{ sx: { borderRadius: 3 } }}
+                    slotProps={{ input: { sx: { borderRadius: 3 } } }}
                   >
                     <MenuItem value="">General/Unallocated Contribution</MenuItem>
                     {events.map((e) => (
@@ -779,7 +779,7 @@ function Donation() {
                       value={donorName}
                       onChange={(e) => setDonorName(e.target.value)}
                       disabled={loading || !!user}
-                      InputProps={{ sx: { borderRadius: 3 } }}
+                      slotProps={{ input: { sx: { borderRadius: 3 } } }}
                       helperText={user ? "Sealed to your authenticated session profile." : ""}
                     />
                     <TextField
@@ -790,7 +790,7 @@ function Donation() {
                       value={donorEmail}
                       onChange={(e) => setDonorEmail(e.target.value)}
                       disabled={loading || !!user}
-                      InputProps={{ sx: { borderRadius: 3 } }}
+                      slotProps={{ input: { sx: { borderRadius: 3 } } }}
                     />
 
                     {/* PAN Card (Record Keeping) */}
@@ -804,8 +804,7 @@ function Donation() {
                         disabled={loading}
                         error={!!panError}
                         helperText={panError || "Optional. Used for official donation record-keeping."}
-                        InputProps={{ sx: { borderRadius: 3, fontFamily: 'monospace', letterSpacing: 2 } }}
-                        inputProps={{ maxLength: 10, style: { textTransform: 'uppercase' } }}
+                        slotProps={{ input: { sx: { borderRadius: 3, fontFamily: 'monospace', letterSpacing: 2 } }, htmlInput: { maxLength: 10, style: { textTransform: 'uppercase' } } }}
                         placeholder="ABCDE1234F"
                       />
                     </div>
@@ -820,7 +819,7 @@ function Donation() {
                       value={donorAddress}
                       onChange={(e) => setDonorAddress(e.target.value)}
                       disabled={loading}
-                      InputProps={{ sx: { borderRadius: 3 } }}
+                      slotProps={{ input: { sx: { borderRadius: 3 } } }}
                       helperText="Optional. Used for official donation record-keeping."
                     />
                   </div>
@@ -829,14 +828,14 @@ function Donation() {
                 {/* Message */}
                 <TextField
                   fullWidth
-                  label="Add a short message of encouragement (Optional)"
+                  label="Message (Optional)"
                   variant="outlined"
                   multiline
                   rows={2}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   disabled={loading}
-                  InputProps={{ sx: { borderRadius: 3 } }}
+                  slotProps={{ input: { sx: { borderRadius: 3 } } }}
                 />
 
                 {/* Turnstile verification check */}
@@ -893,9 +892,9 @@ function Donation() {
         maxWidth="xs"
         fullWidth
         scroll="paper"
-        PaperProps={{
+        slotProps={{ paper: {
           sx: { borderRadius: 6, overflow: "hidden", p: 0, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)" },
-        }}
+        } }}
       >
         {/* Custom Razorpay Simulation Branding */}
         <Box className="bg-[#1F2937] text-white p-5 flex justify-between items-center">
@@ -947,10 +946,10 @@ function Donation() {
                   Simulating Visa Test Card: 4111 • 1111 • 1111 • 1111
                 </Alert>
                 <div className="space-y-3">
-                  <TextField fullWidth label="Card Number" value="4111 1111 1111 1111" disabled size="small" InputProps={{ sx: { borderRadius: 2, fontClass: "font-mono" } }} />
+                  <TextField fullWidth label="Card Number" value="4111 1111 1111 1111" disabled size="small" slotProps={{ input: { sx: { borderRadius: 2, fontClass: "font-mono" } } }} />
                   <div className="grid grid-cols-2 gap-3">
-                    <TextField label="Expiry MM/YY" value="12/30" disabled size="small" InputProps={{ sx: { borderRadius: 2 } }} />
-                    <TextField label="CVV" value="•••" disabled size="small" InputProps={{ sx: { borderRadius: 2 } }} />
+                    <TextField label="Expiry MM/YY" value="12/30" disabled size="small" slotProps={{ input: { sx: { borderRadius: 2 } } }} />
+                    <TextField label="CVV" value="•••" disabled size="small" slotProps={{ input: { sx: { borderRadius: 2 } } }} />
                   </div>
                 </div>
                 <div className="space-y-2 pt-2">
@@ -987,7 +986,7 @@ function Donation() {
                 <Alert severity="info" sx={{ py: 0.5, borderRadius: 2 }} className="font-bold text-[11px] leading-tight">
                   Simulating Instant VPA Handshake (UPI ID)
                 </Alert>
-                <TextField fullWidth label="Virtual Payment Address (VPA)" value="success@razorpay" disabled size="small" InputProps={{ sx: { borderRadius: 2 } }} />
+                <TextField fullWidth label="Virtual Payment Address (VPA)" value="success@razorpay" disabled size="small" slotProps={{ input: { sx: { borderRadius: 2 } } }} />
                 <div className="space-y-2 pt-2">
                   <Button
                     fullWidth
@@ -1023,7 +1022,7 @@ function Donation() {
                 <Alert severity="info" sx={{ py: 0.5, borderRadius: 2 }} className="font-bold text-[11px] leading-tight">
                   Select issuing NetBanking Institution
                 </Alert>
-                <TextField fullWidth select label="Sandbox Test Bank" value="sbi" disabled size="small" InputProps={{ sx: { borderRadius: 2 } }}>
+                <TextField fullWidth select label="Sandbox Test Bank" value="sbi" disabled size="small" slotProps={{ input: { sx: { borderRadius: 2 } } }}>
                   <MenuItem value="sbi">State Bank of India (Test Mode)</MenuItem>
                 </TextField>
                 <div className="space-y-2 pt-4">

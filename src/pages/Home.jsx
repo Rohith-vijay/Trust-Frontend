@@ -133,7 +133,7 @@ function Home() {
             </Typography>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto px-4">
+          <div className="flex flex-wrap justify-center items-stretch gap-3 sm:gap-6 max-w-5xl mx-auto px-4 [&>*]:w-[calc(50%-0.375rem)] sm:[&>*]:w-[calc(50%-0.75rem)] md:[&>*]:w-[calc(25%-1.125rem)]">
             {loading ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="shimmer-bg-gold h-[140px] rounded-2xl flex flex-col justify-center items-center p-6 border border-amber-100/10 shadow-sm" />

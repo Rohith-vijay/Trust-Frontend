@@ -23,7 +23,7 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { resolveMediaUrl } from "../utils";
+import { decodeText, resolveMediaUrl } from "../utils";
 
 import { safeHtml } from "../utils/safeHtml";
 function EventDetails() {
@@ -260,7 +260,7 @@ function EventDetails() {
                           <HelpOutlineIcon className="text-brand-gold" fontSize="small" /> {faq.question}
                         </Typography>
                         <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, pl: 4 }}>
-                          {faq.answer}
+                          {decodeText(faq.answer)}
                         </Typography>
                       </div>
                     ))}

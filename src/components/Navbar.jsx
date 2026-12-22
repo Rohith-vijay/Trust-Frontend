@@ -90,7 +90,7 @@ function Navbar() {
               className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md flex-shrink-0"
             />
             {/* ≥640px (sm): full brand name — fits on all tablets and desktops */}
-            <span className="hidden sm:inline text-xl sm:text-2xl font-bold tracking-tight transition-colors text-primary group-hover:text-amber-700 whitespace-nowrap">
+            <span className="hidden sm:inline text-xl font-bold tracking-tight transition-colors text-primary group-hover:text-amber-700 whitespace-nowrap">
               KVGS Sai Charitable Trust
             </span>
             {/* 390–639px: shorter version for large phones */}
@@ -108,13 +108,13 @@ function Navbar() {
           </NavLink>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-1 text-base font-medium">
+          <div className="hidden xl:flex items-center text-[15px] font-medium whitespace-nowrap">
             {publicLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `relative px-4 py-2 rounded-full transition-all duration-300 group ` +
+                  `relative px-2.5 py-2 rounded-full transition-all duration-300 group ` +
                   (isActive ? linkActive : linkBase)
                 }
               >
@@ -137,7 +137,7 @@ function Navbar() {
               <NavLink
                 to={dashInfo.path}
                 className={({ isActive }) =>
-                  `relative px-4 py-2 rounded-full transition-all duration-300 group font-bold text-amber-700 hover:text-primary hover:bg-gray-50/50 ` +
+                  `relative px-2.5 py-2 rounded-full transition-all duration-300 group font-bold text-amber-700 hover:text-primary hover:bg-gray-50/50 ` +
                   (isActive ? linkActive : "")
                 }
               >
@@ -163,7 +163,7 @@ function Navbar() {
               onMouseLeave={() => setIsDropdownOpen(false)}
             >
               <button
-                className={`relative px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-1 ${
+                className={`relative px-2.5 py-2 rounded-full transition-all duration-300 flex items-center gap-1 ${
                   isExploreActive ? linkActive : linkBase
                 }`}
               >
@@ -212,7 +212,7 @@ function Navbar() {
             </div>
 
             {/* Auth area */}
-            <div className="ml-4 pl-4 flex items-center gap-3 border-l border-gray-200">
+            <div className="ml-2 pl-3 flex items-center gap-2 border-l border-gray-200">
               {isAuthenticated ? (
                 <>
                   <NotificationBell />
@@ -242,7 +242,7 @@ function Navbar() {
           </div>
 
           {/* Mobile: Auth + Hamburger */}
-          <div className="flex lg:hidden items-center gap-1 sm:gap-2">
+          <div className="flex xl:hidden items-center gap-1 sm:gap-2">
             {isAuthenticated && <NotificationBell />}
             {isAuthenticated ? (
               <UserMenu />
@@ -275,7 +275,7 @@ function Navbar() {
         anchor="right"
         open={isOpen}
         onClose={() => setIsOpen(false)}
-        PaperProps={{
+        slotProps={{ paper: {
           sx: {
             width: 280,
             p: 3,
@@ -284,7 +284,7 @@ function Navbar() {
             bgcolor: "background.paper",
             color: "text.primary",
           },
-        }}
+        } }}
       >
         <div className="flex justify-between items-center mb-8">
           <span className="text-xl font-bold text-primary">

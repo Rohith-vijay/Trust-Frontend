@@ -46,14 +46,7 @@ const AnalyticsPanel = ({ dashboardData, activities, tabLoading, onRefreshActivi
   // --- SVG 1: Monthly Donations Area Chart calculation ---
   const areaChartData = useMemo(() => {
     if (!dashboardData || !Array.isArray(dashboardData.monthlyDonations) || dashboardData.monthlyDonations.length === 0) {
-      return [
-        { month: "Jan", totalAmount: 4000 },
-        { month: "Feb", totalAmount: 7500 },
-        { month: "Mar", totalAmount: 5000 },
-        { month: "Apr", totalAmount: 12000 },
-        { month: "May", totalAmount: 9000 },
-        { month: "Jun", totalAmount: 15000 }
-      ];
+      return []; // no donations yet: never draw sample figures
     }
     return dashboardData.monthlyDonations;
   }, [dashboardData]);
@@ -106,13 +99,7 @@ const AnalyticsPanel = ({ dashboardData, activities, tabLoading, onRefreshActivi
   // --- SVG 2: Volunteer Application vs Capacity Bar Chart calculation ---
   const barChartData = useMemo(() => {
     if (!analyticsData || !Array.isArray(analyticsData.eventEngagement) || analyticsData.eventEngagement.length === 0) {
-      return [
-        { eventTitle: "Education Campaign", maxVolunteers: 20, totalApplications: 15 },
-        { eventTitle: "Food Relief Drive", maxVolunteers: 15, totalApplications: 22 },
-        { eventTitle: "Green Earth Planting", maxVolunteers: 30, totalApplications: 12 },
-        { eventTitle: "Medical Camp 2026", maxVolunteers: 25, totalApplications: 29 },
-        { eventTitle: "Clean India Drive", maxVolunteers: 10, totalApplications: 8 }
-      ];
+      return [];
     }
     return analyticsData.eventEngagement.slice(0, 5); // Take top 5
   }, [analyticsData]);
@@ -285,6 +272,9 @@ const AnalyticsPanel = ({ dashboardData, activities, tabLoading, onRefreshActivi
                     viewBox={`0 0 ${areaChartConfig.width} ${areaChartConfig.height}`}
                     className="w-full h-full overflow-visible"
                   >
+                {areaChartData.length === 0 && (
+                  <text x={areaChartConfig.width / 2} y={areaChartConfig.height / 2} textAnchor="middle" fontSize="13" fill="#94a3b8">No data yet</text>
+                )}
                     <defs>
                       <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="rgba(245, 158, 11, 0.25)" />
@@ -411,6 +401,9 @@ const AnalyticsPanel = ({ dashboardData, activities, tabLoading, onRefreshActivi
                     viewBox={`0 0 ${barChartConfig.width} ${barChartConfig.height}`}
                     className="w-full h-full overflow-visible"
                   >
+                {barChartData.length === 0 && (
+                  <text x={barChartConfig.width / 2} y={barChartConfig.height / 2} textAnchor="middle" fontSize="13" fill="#94a3b8">No data yet</text>
+                )}
                     {/* Horizontal Gridlines */}
                     {[0, 0.25, 0.5, 0.75, 1].map((ratio, i) => {
                       const y = barChartConfig.paddingTop + barChartConfig.chartHeight * (1 - ratio);

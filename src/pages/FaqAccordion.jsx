@@ -110,10 +110,10 @@ function FaqAccordion() {
             placeholder="Search FAQs (e.g. tax, cert, razorpay)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            InputProps={{
+            slotProps={{ input: {
               startAdornment: <SearchIcon sx={{ color: "text.disabled", mr: 1 }} />,
               sx: { borderRadius: 4, bgcolor: "white" },
-            }}
+            } }}
           />
 
           <div className="flex flex-wrap justify-center gap-2">

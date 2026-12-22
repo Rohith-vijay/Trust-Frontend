@@ -144,7 +144,7 @@ function Volunteer() {
                 ) : events.length === 0 ? (
                   <Alert severity="info" sx={{ borderRadius: 2 }}>No upcoming events available right now.</Alert>
                 ) : (
-                  <TextField select fullWidth label="Select Event to Volunteer For *" value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)} disabled={submitting} InputProps={{ sx: { borderRadius: 3 } }}>
+                  <TextField select fullWidth label="Select Event to Volunteer For *" value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)} disabled={submitting} slotProps={{ input: { sx: { borderRadius: 3 } } }}>
                     {events.map((ev) => (
                       <MenuItem key={ev.id} value={ev.id} sx={{ whiteSpace: 'normal' }}>
                         {ev.title} {ev.eventDate && !isNaN(new Date(ev.eventDate).getTime()) ? `— ${new Date(ev.eventDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : ""}
@@ -153,7 +153,7 @@ function Volunteer() {
                   </TextField>
                 )}
 
-                <TextField fullWidth multiline rows={4} label="Message (optional)" placeholder="Tell us why you'd like to volunteer..." value={message} onChange={(e) => setMessage(e.target.value)} disabled={submitting} InputProps={{ sx: { borderRadius: 3 } }} />
+                <TextField fullWidth multiline rows={4} label="Message (optional)" placeholder="Tell us why you'd like to volunteer..." value={message} onChange={(e) => setMessage(e.target.value)} disabled={submitting} slotProps={{ input: { sx: { borderRadius: 3 } } }} />
 
                 <Button fullWidth variant="contained" color="primary" size="large" type="submit" disabled={submitting || events.length === 0} sx={{ py: 1.5, borderRadius: 3, fontWeight: 700, textTransform: 'none' }}>
                   {submitting ? <CircularProgress size={24} color="inherit" /> : "Submit Application"}

@@ -116,14 +116,14 @@ function ForgotPassword() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={loading}
-                    InputProps={{
+                    slotProps={{ input: {
                       startAdornment: (
                         <InputAdornment position="start">
                           <AlternateEmailIcon color="action" />
                         </InputAdornment>
                       ),
                       sx: { borderRadius: 3 }
-                    }}
+                    } }}
                   />
 
                   <Button
@@ -189,7 +189,7 @@ function ForgotPassword() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={loading}
-                    InputProps={{
+                    slotProps={{ input: {
                       startAdornment: (
                         <InputAdornment position="start">
                           <LockOutlinedIcon color="action" />
@@ -203,7 +203,7 @@ function ForgotPassword() {
                         </InputAdornment>
                       ),
                       sx: { borderRadius: 3 }
-                    }}
+                    } }}
                   />
 
                   <TextField
@@ -214,14 +214,14 @@ function ForgotPassword() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     disabled={loading}
-                    InputProps={{
+                    slotProps={{ input: {
                       startAdornment: (
                         <InputAdornment position="start">
                           <LockOutlinedIcon color="action" />
                         </InputAdornment>
                       ),
                       sx: { borderRadius: 3 }
-                    }}
+                    } }}
                   />
 
                   <Button

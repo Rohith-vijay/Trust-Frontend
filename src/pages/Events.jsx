@@ -84,8 +84,8 @@ export default function Events() {
         </div>
 
         {/* Tab Filters */}
-        <div className="flex justify-center mb-10 overflow-x-auto px-4">
-          <div className="flex min-w-max bg-white/70 p-1.5 rounded-2xl shadow-md border border-gray-200 backdrop-blur-md">
+        <div className="flex mb-10 overflow-x-auto px-4">
+          <div className="mx-auto shrink-0 flex min-w-max bg-white/70 p-1.5 rounded-2xl shadow-md border border-gray-200 backdrop-blur-md">
             {['ALL', 'UPCOMING', 'ONGOING', 'COMPLETED'].map((tab) => (
               <button
                 key={tab}
@@ -189,7 +189,7 @@ export default function Events() {
                         {event.location && (
                           <div className="flex items-center">
                             <LocationOnIcon fontSize="inherit" className="mr-2 text-brand-navy-dark/60" />
-                            <span className="truncate max-w-[140px] sm:max-w-none block">{event.location}</span>
+                            <span className="min-w-0 break-words">{event.location}</span>
                           </div>
                         )}
                         {event.maxVolunteers && (

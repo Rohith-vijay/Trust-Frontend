@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { decodeText } from "../../utils";
 import { motion } from "framer-motion";
 import databaseService from "../../services/databaseService";
 import { TextField, Button, Typography, CircularProgress, Alert, MenuItem, Tab, Tabs, Switch, FormControlLabel } from "@mui/material";
@@ -485,7 +486,7 @@ const CasesPanel = ({ formatDate, LoadingSpinner, EmptyState }) => {
                     <div className="space-y-4">
                       <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4 space-y-2">
                         <Typography variant="subtitle2" className="font-bold text-slate-800 border-b pb-1">Case Description</Typography>
-                        <p className="leading-relaxed whitespace-pre-wrap">{activeCase.description}</p>
+                        <p className="leading-relaxed whitespace-pre-wrap">{decodeText(activeCase.description)}</p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
@@ -739,7 +740,7 @@ const CasesPanel = ({ formatDate, LoadingSpinner, EmptyState }) => {
                         {!m.isInternal && (m.senderRole !== "ADMIN" && m.senderRole !== "VOLUNTEER") && (
                           <span className="font-extrabold text-[8px] text-[#B07A3F] block mb-0.5">{m.senderName}</span>
                         )}
-                        <p className="leading-normal whitespace-pre-wrap">{m.messageContent}</p>
+                        <p className="leading-normal whitespace-pre-wrap">{decodeText(m.messageContent)}</p>
                         <span className="text-[6px] text-slate-400 mt-0.5 block text-right">
                           {formatDateTime(m.sentAt, "time")}
                         </span>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { decodeText } from "../../utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { pageVariants, pageTransition } from "../../constants/motionVariants";
 import { useAuth } from "../../hooks/useAuth";
@@ -543,7 +544,7 @@ const ApplicantDashboard = () => {
                           </Typography>
                         </div>
                         <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                          {c.description}
+                          {decodeText(c.description)}
                         </p>
                       </div>
                       <div className="pt-5 border-t border-slate-100 mt-5 flex justify-end">
@@ -989,7 +990,7 @@ const ApplicantDashboard = () => {
                     <Typography variant="h5" className="font-extrabold text-slate-800">{activeCase.title}</Typography>
                     
                     <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">
-                      {activeCase.description}
+                      {decodeText(activeCase.description)}
                     </div>
 
                     {activeCase.outcomeDetails && (
@@ -1115,7 +1116,7 @@ const ApplicantDashboard = () => {
                                 isMe ? "bg-primary text-white rounded-tr-none" : "bg-white text-slate-800 border border-slate-100 rounded-tl-none"
                               }`}>
                                 {!isMe && <span className="font-extrabold text-[10px] text-primary block mb-0.5">{m.senderName} ({m.senderRole})</span>}
-                                <p className="leading-relaxed whitespace-pre-wrap">{m.messageContent}</p>
+                                <p className="leading-relaxed whitespace-pre-wrap">{decodeText(m.messageContent)}</p>
                                 <span className={`text-[8px] mt-1 block text-right ${isMe ? "text-white/60" : "text-slate-400"}`}>
                                   {formatDateTime(m.sentAt, "time")}
                                 </span>

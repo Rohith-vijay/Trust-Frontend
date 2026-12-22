@@ -41,9 +41,16 @@ export const getWebSocketUrl = () => {
   return `${base}/ws`;
 };
 
+// The API stores text HTML-encoded ("10&#43;"). Decode it for places that show plain text.
+// The result must only be rendered as text, never through dangerouslySetInnerHTML.
+export const decodeText = (text) => {
+  if (typeof text !== "string" || !text.includes("&")) return text;
+  return new DOMParser().parseFromString(text.replace(/</g, "&lt;"), "text/html").documentElement.textContent;
+};
+
 export const stripHtml = (html = "") => {
   if (!html) return "";
-  return html.replace(/<[^>]*>/g, "");
+  return decodeText(html.replace(/<[^>]*>/g, ""));
 };
 
 /**

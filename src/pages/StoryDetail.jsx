@@ -16,7 +16,7 @@ import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined
 import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import CloseIcon from "@mui/icons-material/Close";
-import { resolveMediaUrl } from "../utils";
+import { decodeText, resolveMediaUrl } from "../utils";
 
 import { safeHtml } from "../utils/safeHtml";
 export default function StoryDetail() {
@@ -313,7 +313,7 @@ export default function StoryDetail() {
                         </span>
                       </div>
                       <h4 className="text-xl font-bold text-brand-navy-dark font-heading mb-2">{milestone.title}</h4>
-                      <p className="text-gray-600 leading-relaxed">{milestone.description}</p>
+                      <p className="text-gray-600 leading-relaxed">{decodeText(milestone.description)}</p>
                       
                       {milestone.imageUrl && (
                         <div className="mt-4 rounded-lg overflow-hidden max-h-[250px] border border-gray-100">

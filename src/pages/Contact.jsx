@@ -152,18 +152,18 @@ function Contact() {
                     <TextField
                       fullWidth label="Your Name" variant="outlined" name="name"
                       value={form.name} onChange={handleChange} error={!!errors.name} helperText={errors.name}
-                      InputProps={{ sx: { borderRadius: 3 } }}
+                      slotProps={{ input: { sx: { borderRadius: 3 } } }}
                     />
                     <TextField
                       fullWidth label="Your Email" variant="outlined" type="email" name="email"
                       value={form.email} onChange={handleChange} error={!!errors.email} helperText={errors.email}
-                      InputProps={{ sx: { borderRadius: 3 } }}
+                      slotProps={{ input: { sx: { borderRadius: 3 } } }}
                     />
                   </div>
                   <TextField
                     fullWidth label="Your Message" variant="outlined" name="message" multiline rows={6}
                     value={form.message} onChange={handleChange} error={!!errors.message} helperText={errors.message}
-                    InputProps={{ sx: { borderRadius: 3 } }}
+                    slotProps={{ input: { sx: { borderRadius: 3 } } }}
                   />
                   <Button
                     variant="contained" color="primary" size="large" type="submit" disabled={sending}

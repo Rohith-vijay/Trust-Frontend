@@ -1184,9 +1184,9 @@ const UserDashboard = () => {
         maxWidth="sm"
         fullWidth
         scroll="body"
-        PaperProps={{
+        slotProps={{ paper: {
           sx: { borderRadius: 6, overflow: "hidden", p: 0, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)" },
-        }}
+        } }}
       >
         <DialogContent className="p-8 relative bg-white">
           <div className="print-content">
@@ -1219,7 +1219,7 @@ const UserDashboard = () => {
 
             {/* Receipt Details Grid */}
             <Grid container spacing={3} className="mb-6 text-xs">
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="caption" className="font-black uppercase tracking-wider text-slate-400 block mb-1">Donor Details</Typography>
                 <Typography variant="subtitle2" className="font-extrabold text-slate-800">{selectedReceipt?.donorName || user?.name}</Typography>
                 <Typography variant="body2" className="text-slate-500 font-semibold">{selectedReceipt?.donorEmail || user?.email}</Typography>
@@ -1240,7 +1240,7 @@ const UserDashboard = () => {
                   </div>
                 )}
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <Typography variant="caption" className="font-black uppercase tracking-wider text-slate-400 block mb-1">Transaction Details</Typography>
                 <Typography variant="body2" className="font-semibold text-slate-600">
                   Transaction ID: <span className="font-mono text-slate-800 font-bold">{selectedReceipt?.transactionId || "N/A"}</span>

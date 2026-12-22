@@ -8,28 +8,16 @@ export default function ImpactReports() {
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fallback production matrix data if remote API is empty or syncing
-  const localMetrics = [
-    { category: "Clean Water Supplied", currentValue: 75000, unit: "Liters", icon: "💧" },
-    { category: "Afforestation Overhauls", currentValue: 1200, unit: "Saplings", icon: "🌱" },
-    { category: "Student Scholarship Aid", currentValue: 500, unit: "Children", icon: "🎓" }
-  ];
-
   useEffect(() => {
     updatePageSEO("Impact Reports", "Read the detailed impact metrics, statistics, and outcomes of K.V.G. Shanmuka Sai Charitable Trust's operations in Andhra Pradesh.", "/reports");
     api.get('/impact-stats', { skipGlobalToast: true })
       .then(res => {
         const dataPayload = res.data || res;
         const statsList = Array.isArray(dataPayload) ? dataPayload : [];
-        if (statsList.length > 0) {
-          setReports(statsList);
-        } else {
-          setReports(localMetrics);
-        }
+        setReports(statsList);
         setLoading(false);
       })
       .catch(() => {
-        setReports(localMetrics);
         setLoading(false);
       });
   }, []);
@@ -262,10 +250,11 @@ export default function ImpactReports() {
           <div className="flex justify-center items-center py-20">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-gold"></div>
           </div>
+        ) : reports.length === 0 ? (
+          <p className="text-center text-gray-500 py-16">Impact figures are unavailable right now. Please check back soon.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-12">
             {reports.map((item, idx) => {
-              const pct = 50 + (idx * 15) % 45; // Vary percentages beautifully (50%, 65%, 80%, etc.)
               return (
                 <motion.div 
                   key={item.id || idx}
@@ -281,13 +270,13 @@ export default function ImpactReports() {
                       <span className="text-xl">{resolveIconEmoji(item.icon)}</span>
                     </div>
                     <p className="text-3xl font-black text-brand-navy-dark mt-1 mb-4 select-all">
-                      {Number(item.currentValue).toLocaleString()} <span className="text-sm font-semibold text-gray-400">{item.unit || ""}</span>
+                      {Number(item.currentValue).toLocaleString("en-IN")} <span className="text-sm font-semibold text-gray-400">{item.unit || ""}</span>
                     </p>
                   </div>
                   <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
-                      animate={{ width: `${pct}%` }}
+                      animate={{ width: "100%" }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
                       className={`h-full ${getCardColor(idx)}`}
                     />
@@ -313,7 +302,8 @@ export default function ImpactReports() {
               </div>
               <button 
                 onClick={handleDownload}
-                className="px-5 py-2.5 bg-brand-gold hover:bg-brand-navy-dark text-white font-bold text-xs rounded-xl shadow-sm hover:shadow transition-all duration-300 self-start sm:self-center"
+                disabled={reports.length === 0}
+                className="disabled:opacity-50 disabled:pointer-events-none px-5 py-2.5 bg-brand-gold hover:bg-brand-navy-dark text-white font-bold text-xs rounded-xl shadow-sm hover:shadow transition-all duration-300 self-start sm:self-center"
               >
                 Download Certified Impact PDF
               </button>

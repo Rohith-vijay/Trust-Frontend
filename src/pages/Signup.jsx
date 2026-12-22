@@ -163,7 +163,6 @@ function Signup() {
                 <TextField
                   fullWidth label="Full Name" variant="outlined" type="text" name="name"
                   value={form.name} onChange={handleChange} disabled={loading}
-                  InputProps={{ startAdornment: <InputAdornment position="start"><PersonOutlinedIcon color="action" /></InputAdornment>, sx: { borderRadius: 3 } }}
                   slotProps={{
                     input: {
                       startAdornment: <InputAdornment position="start"><PersonOutlinedIcon color="action" /></InputAdornment>,
@@ -175,7 +174,6 @@ function Signup() {
                 <TextField
                   fullWidth label="Email Address" variant="outlined" type="email" name="email"
                   value={form.email} onChange={handleChange} disabled={loading}
-                  InputProps={{ startAdornment: <InputAdornment position="start"><AlternateEmailIcon color="action" /></InputAdornment>, sx: { borderRadius: 3 } }}
                   slotProps={{
                     input: {
                       startAdornment: <InputAdornment position="start"><AlternateEmailIcon color="action" /></InputAdornment>,
@@ -187,33 +185,6 @@ function Signup() {
                 <TextField
                   fullWidth label="Password" variant="outlined" type={showPassword ? "text" : "password"} name="password"
                   value={form.password} onChange={handleChange} disabled={loading} placeholder="Min. 8 characters"
-                  InputProps={{
-                    startAdornment: <InputAdornment position="start"><LockOutlinedIcon color="action" /></InputAdornment>,
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton 
-                          onClick={(e) => {
-                            // Preserves input cursor position upon toggle
-                            const input = e.currentTarget.closest('.MuiInputBase-root')?.querySelector('input');
-                            const start = input?.selectionStart;
-                            const end = input?.selectionEnd;
-                            setShowPassword(!showPassword);
-                            setTimeout(() => {
-                              if (input && start !== null && end !== null) {
-                                input.focus();
-                                input.setSelectionRange(start, end);
-                              }
-                            }, 0);
-                          }} 
-                          edge="end" 
-                          disabled={loading}
-                        >
-                          {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                    sx: { borderRadius: 3 }
-                  }}
                   slotProps={{
                     input: {
                       startAdornment: <InputAdornment position="start"><LockOutlinedIcon color="action" /></InputAdornment>,
@@ -284,33 +255,6 @@ function Signup() {
                 <TextField
                   fullWidth label="Confirm Password" variant="outlined" type={showConfirmPassword ? "text" : "password"} name="confirmPassword"
                   value={form.confirmPassword} onChange={handleChange} disabled={loading}
-                  InputProps={{ 
-                    startAdornment: <InputAdornment position="start"><LockOutlinedIcon color="action" /></InputAdornment>,
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton 
-                          onClick={(e) => {
-                            // Preserves input cursor position upon toggle
-                            const input = e.currentTarget.closest('.MuiInputBase-root')?.querySelector('input');
-                            const start = input?.selectionStart;
-                            const end = input?.selectionEnd;
-                            setShowConfirmPassword(!showConfirmPassword);
-                            setTimeout(() => {
-                              if (input && start !== null && end !== null) {
-                                input.focus();
-                                input.setSelectionRange(start, end);
-                              }
-                            }, 0);
-                          }} 
-                          edge="end" 
-                          disabled={loading}
-                        >
-                          {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                    sx: { borderRadius: 3 } 
-                  }}
                   slotProps={{
                     input: {
                       startAdornment: <InputAdornment position="start"><LockOutlinedIcon color="action" /></InputAdornment>,

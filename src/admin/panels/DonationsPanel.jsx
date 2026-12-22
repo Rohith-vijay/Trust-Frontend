@@ -274,7 +274,7 @@ const DonationsPanel = ({
             onClose={closeRefundDialog}
             maxWidth="xs"
             fullWidth
-            PaperProps={{
+            slotProps={{ paper: {
               sx: {
                 borderRadius: 5,
                 overflow: "hidden",
@@ -284,7 +284,7 @@ const DonationsPanel = ({
               initial: { opacity: 0, scale: 0.94 },
               animate: { opacity: 1, scale: 1 },
               exit: { opacity: 0, scale: 0.94 },
-            }}
+            } }}
           >
             {/* Dialog Header */}
             <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white px-6 py-5">
@@ -344,7 +344,7 @@ const DonationsPanel = ({
                 disabled={refundLoading}
                 error={!!refundError}
                 helperText={refundError || "Required — this will be logged in the audit trail."}
-                InputProps={{ sx: { borderRadius: 3 } }}
+                slotProps={{ input: { sx: { borderRadius: 3 } } }}
               />
             </DialogContent>
 

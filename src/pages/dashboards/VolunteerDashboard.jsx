@@ -7,8 +7,6 @@ import { useAuth } from "../../hooks/useAuth";
 import SecurityPanel from "../../components/SecurityPanel";
 import { 
     getMyVolunteerApplications, 
-    checkInVolunteer, 
-    checkOutVolunteer, 
     getVolunteerStats, 
     getVolunteerLeaderboard 
 } from "../../services/messageService";
@@ -57,24 +55,6 @@ const VolunteerDashboard = () => {
         updatePageSEO("Volunteer Dashboard", "", "", true);
         fetchAllData();
     }, []);
-
-    const handleCheckIn = async (appId) => {
-        try {
-            await checkInVolunteer(appId);
-            await fetchAllData();
-        } catch (err) {
-            alert(err.response?.data?.message || "Check-in failed");
-        }
-    };
-
-    const handleCheckOut = async (appId) => {
-        try {
-            await checkOutVolunteer(appId);
-            await fetchAllData();
-        } catch (err) {
-            alert(err.response?.data?.message || "Check-out failed");
-        }
-    };
 
     const approvedApplications = applications.filter(app => app.status === "APPROVED" || app.status === "approved");
     const pendingApplications = applications.filter(app => app.status === "PENDING" || app.status === "pending");
@@ -552,20 +532,10 @@ const VolunteerDashboard = () => {
                                                                                 )}
 
                                                                                 {/* Actions */}
-                                                                                {!hasCheckedIn ? (
-                                                                                    <button
-                                                                                        onClick={() => handleCheckIn(app.id)}
-                                                                                        className="text-[10px] font-black bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full transition active:scale-95 shadow-sm shadow-emerald-250"
-                                                                                    >
-                                                                                        Check In ⏱️
-                                                                                    </button>
-                                                                                ) : !hasCheckedOut ? (
-                                                                                    <button
-                                                                                        onClick={() => handleCheckOut(app.id)}
-                                                                                        className="text-[10px] font-black bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-full transition active:scale-95 shadow-sm shadow-rose-250 animate-pulse"
-                                                                                    >
-                                                                                        Check Out 🚪
-                                                                                    </button>
+                                                                                {!hasCheckedOut ? (
+                                                                                    <span className="text-[10px] font-bold text-slate-500">
+                                                                                        {hasCheckedIn ? "On duty" : "Recorded by the trust team at the event"}
+                                                                                    </span>
                                                                                 ) : (
                                                                                     <span className="text-[10px] font-bold text-slate-500 flex flex-col items-center">
                                                                                         <span>Served: {app.hoursServed} hrs</span>
@@ -643,20 +613,10 @@ const VolunteerDashboard = () => {
                                                                                     </div>
                                                                                 )}
 
-                                                                                {!hasCheckedIn ? (
-                                                                                    <button
-                                                                                        onClick={() => handleCheckIn(app.id)}
-                                                                                        className="text-[10px] font-black bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-full transition active:scale-95 shadow-sm shadow-emerald-250"
-                                                                                    >
-                                                                                        Check In ⏱️
-                                                                                    </button>
-                                                                                ) : !hasCheckedOut ? (
-                                                                                    <button
-                                                                                        onClick={() => handleCheckOut(app.id)}
-                                                                                        className="text-[10px] font-black bg-rose-600 hover:bg-rose-500 text-white px-3.5 py-1.5 rounded-full transition active:scale-95 shadow-sm shadow-rose-250 animate-pulse"
-                                                                                    >
-                                                                                        Check Out 🚪
-                                                                                    </button>
+                                                                                {!hasCheckedOut ? (
+                                                                                    <span className="text-[10px] font-bold text-slate-500">
+                                                                                        {hasCheckedIn ? "On duty" : "Recorded by the trust team at the event"}
+                                                                                    </span>
                                                                                 ) : (
                                                                                     <span className="text-[10px] font-bold text-slate-500 flex flex-col items-end">
                                                                                         <span>Served: {app.hoursServed} hrs</span>
@@ -699,7 +659,7 @@ const VolunteerDashboard = () => {
                                         <div className="p-16 text-center text-slate-400">
                                             <span className="text-5xl block">🏆</span>
                                             <h4 className="font-bold text-slate-600 text-sm mt-4">Leaderboard Awaiting Logs</h4>
-                                            <p className="text-slate-450 text-xs mt-1">Check-in and serve to rank on the leaderboard.</p>
+                                            <p className="text-slate-450 text-xs mt-1">Serve at events to rank on the leaderboard.</p>
                                         </div>
                                     ) : (
                                         <div className="overflow-x-auto">

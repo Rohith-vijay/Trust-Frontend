@@ -5,11 +5,16 @@ import { useInView } from "react-intersection-observer";
 import { Paper, Typography } from "@mui/material";
 
 function Counter({ end, label, icon, delay = 0 }) {
+  const target = Number(end) || 0;
+  // Shrink long figures (e.g. 2,00,000+) to fit the card instead of cutting them off
+  const digits = target.toLocaleString("en-IN").length + 1;
+  const scale = Math.min(1, 7 / digits);
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 });
 
   return (
     <motion.div
       ref={ref}
+      className="h-full"
       initial={{ opacity: 0, y: 40, scale: 0.95 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
       transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
@@ -19,6 +24,7 @@ function Counter({ end, label, icon, delay = 0 }) {
         elevation={0}
         sx={{
           borderRadius: 5,
+          height: "100%",
           p: { xs: 2, sm: 3, md: 4 },
           display: "flex",
           flexDirection: "column",
@@ -52,21 +58,17 @@ function Counter({ end, label, icon, delay = 0 }) {
             color: 'primary.main',
             mb: { xs: 0.5, sm: 1 },
             fontFamily: 'inherit',
-            fontSize: { xs: '1.4rem', sm: '1.875rem', md: '2.125rem' },
+            fontSize: { xs: `${1.4 * scale}rem`, sm: `${1.875 * scale}rem`, md: `${2.125 * scale}rem` },
             lineHeight: 1.1,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
-            maxWidth: '100%',
           }}
         >
           {inView ? (
             <CountUp
-              end={end}
+              end={target}
               duration={2.5}
-              separator=","
+              formattingFn={(n) => `${Math.round(n).toLocaleString("en-IN")}+`}
               useEasing={true}
-              suffix="+"
             />
           ) : (
             "0"

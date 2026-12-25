@@ -143,3 +143,10 @@ export const updatePageSEO = (title, description, path = "", noindex = false) =>
   }
   canonical.setAttribute("href", fullUrl);
 };
+
+/** Plain-text summary of rich text, short enough for a search-result description. */
+export const toMetaDescription = (html, max = 155) => {
+  const text = decodeText(String(html || "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  return `${text.slice(0, max).replace(/\s+\S*$/, "")}…`;
+};

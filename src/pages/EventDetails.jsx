@@ -23,7 +23,7 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { decodeText, resolveMediaUrl } from "../utils";
+import { decodeText, resolveMediaUrl, toMetaDescription, updatePageSEO } from "../utils";
 
 import { safeHtml } from "../utils/safeHtml";
 function EventDetails() {
@@ -48,6 +48,10 @@ function EventDetails() {
       .finally(() => { if (!ignore) setLoading(false); });
     return () => { ignore = true; };
   }, [id]);
+
+  useEffect(() => {
+    if (event) updatePageSEO(decodeText(event.title).trim(), toMetaDescription(event.description), `/events/${id}`);
+  }, [event, id]);
 
   if (loading) {
     return <DetailSkeleton />;

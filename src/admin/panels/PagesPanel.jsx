@@ -59,26 +59,6 @@ const PagesPanel = ({ settingInputs, setSettingInputs }) => {
     }
   };
 
-  const updateStatItem = (index, key, value) => {
-    try {
-      let raw = settingInputs.IMPACT_SHOWCASE_CONFIG || "";
-      if (!raw || raw.trim() === "" || raw.trim() === "{}") {
-        raw = JSON.stringify(defaultShowcaseConfig, null, 2);
-      }
-      const configObj = JSON.parse(raw);
-      if (!configObj.stats) configObj.stats = { items: [] };
-      if (!configObj.stats.items) configObj.stats.items = [];
-      if (!configObj.stats.items[index]) configObj.stats.items[index] = {};
-      configObj.stats.items[index][key] = value;
-      setSettingInputs(p => ({
-        ...p,
-        IMPACT_SHOWCASE_CONFIG: JSON.stringify(configObj, null, 2)
-      }));
-    } catch (e) {
-      console.error(e);
-    }
-  };
-
   // ─── Database-driven Impact Showcase Cards CMS ───
   const [dbCards, setDbCards] = useState([]);
   const [deletedCardIds, setDeletedCardIds] = useState([]);
@@ -657,34 +637,9 @@ const PagesPanel = ({ settingInputs, setSettingInputs }) => {
                           />
                         </div>
 
-                        <label className="block text-xs font-extrabold uppercase tracking-widest text-slate-400">Telemetry Numeric Indicators</label>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                          {(parsedShowcaseConfig.stats?.items || []).map((item, idx) => (
-                            <div key={idx} className="bg-white border rounded-xl p-4 space-y-2.5 shadow-sm">
-                              <p className="text-[10px] font-black text-primary uppercase tracking-wider">Indicator #{idx + 1}</p>
-                              
-                              <div className="space-y-1">
-                                <label className="block text-[9px] font-bold text-gray-400 uppercase">Label</label>
-                                <input
-                                  type="text"
-                                  value={item.label || ""}
-                                  onChange={(e) => updateStatItem(idx, "label", e.target.value)}
-                                  className="w-full border rounded px-2 py-1 text-xs outline-none bg-gray-50 focus:ring-1 focus:ring-primary/50"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="block text-[9px] font-bold text-gray-400 uppercase">Value</label>
-                                <input
-                                  type="text"
-                                  value={item.value || ""}
-                                  onChange={(e) => updateStatItem(idx, "value", e.target.value)}
-                                  className="w-full border rounded px-2 py-1 text-xs outline-none bg-gray-50 focus:ring-1 focus:ring-primary/50"
-                                />
-                              </div>
-                            </div>
-                          ))}
-                        </div>
+                        <p className="text-xs text-gray-500">
+                          The numbers in this section are the live impact counters, the same ones shown on the home page. Change them under Impact.
+                        </p>
                       </div>
                     )}
 

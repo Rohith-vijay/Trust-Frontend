@@ -114,8 +114,8 @@ const GalleryCard = React.memo(function GalleryCard({
           ))}
         </div>
 
-        {/* Stat badge — top-right */}
-        <motion.div
+        {/* Stat badge — top-right (only when the card has a figure) */}
+        {stat && <motion.div
           custom={1}
           variants={textVariants}
           initial="hidden"
@@ -141,7 +141,7 @@ const GalleryCard = React.memo(function GalleryCard({
           >
             {statLabel}
           </div>
-        </motion.div>
+        </motion.div>}
 
         {/* Reveal hint label */}
         <motion.div

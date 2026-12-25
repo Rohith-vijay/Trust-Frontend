@@ -12,9 +12,9 @@ function GalleryFooterCTA({ config }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
-  const subtitle = config?.subtitle || "Be Part of the Story";
-  const title = config?.title || "Every donation rewrites a story.";
-  const description = config?.description || "The images you just experienced represent real people, real struggles, and real transformations. Your contribution adds another chapter to this ongoing story of hope.";
+  const subtitle = config?.subtitle || "Be part of this work";
+  const title = config?.title || "Help us do more in our villages";
+  const description = config?.description || "Your donation supports free tuition, clean drinking water, medical camps, food support and tree planting.";
   const btnText = config?.btnText || "Donate Now";
   const btnLink = config?.btnLink || "/donation";
 

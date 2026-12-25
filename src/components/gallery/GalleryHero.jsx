@@ -29,7 +29,7 @@ function GalleryHero({ config }) {
   const eyebrow = config?.eyebrow || "K.V.G. Shanmuka Sai Charitable Trust";
   const titlePart1 = config?.titlePart1 || "Impact";
   const titlePart2 = config?.titlePart2 || "Showcase";
-  const description = config?.description || "Hover over each image to reveal the transformation behind it. Real stories. Real lives changed. Seen through our eyes.";
+  const description = config?.description || "Real photos of our work in and around Harischandrapuram, Andhra Pradesh.";
   const scrollLabel = config?.scrollLabel || "Scroll to explore";
 
   return (

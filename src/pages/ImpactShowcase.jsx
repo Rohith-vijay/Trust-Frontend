@@ -5,7 +5,7 @@ import GalleryHero from "../components/gallery/GalleryHero";
 import GalleryCard from "../components/gallery/GalleryCard";
 import GalleryStats from "../components/gallery/GalleryStats";
 import GalleryFooterCTA from "../components/gallery/GalleryFooterCTA";
-import defaultShowcaseConfig from "../data/defaultShowcaseConfig";
+import defaultShowcaseConfig, { fallbackImpactStats } from "../data/defaultShowcaseConfig";
 import { premiumEase } from "../constants/motionVariants";
 import databaseService from "../services/databaseService";
 import { getBackendUrl, updatePageSEO } from "../utils";
@@ -21,11 +21,12 @@ function ImpactShowcase() {
   const gridInView = useInView(gridRef, { once: true, margin: "-60px" });
   
   const [config, setConfig] = useState(defaultShowcaseConfig);
+  const [impactStats, setImpactStats] = useState(fallbackImpactStats);
   const [loading, setLoading] = useState(true);
 
   // Set document title for SEO & fetch settings
   useEffect(() => {
-    updatePageSEO("Impact Showcase", "View interactive stories and quantified metrics of community transformation achieved by K.V.G. Shanmuka Sai Charitable Trust.", "/impact-showcase");
+    updatePageSEO("Impact Showcase", "Photos and figures from K.V.G. Shanmuka Sai Charitable Trust's work in Harischandrapuram: free tuition, clean drinking water, a free medical camp and tree planting.", "/impact-showcase");
     
     const loadCMSConfig = async () => {
       try {
@@ -53,6 +54,16 @@ function ImpactShowcase() {
           console.warn("[ImpactShowcase] Public configurations load skipped/failed:", settingsErr);
         }
 
+        // The numbers bar uses the same live counters as the home page, so the two can never disagree
+        try {
+          const liveStats = await databaseService.getImpactData();
+          if (Array.isArray(liveStats) && liveStats.length > 0) {
+            setImpactStats(liveStats);
+          }
+        } catch (statsErr) {
+          console.warn("[ImpactShowcase] Live impact counters could not be loaded:", statsErr);
+        }
+
         // Fetch dynamic CMS impact cards from database
         try {
           const response = await fetch(getBackendUrl() + "/public/impact-showcase/all");
@@ -64,12 +75,12 @@ function ImpactShowcase() {
               const mappedCards = dbCards.map(item => ({
                 id: item.id.toString(),
                 title: item.title,
-                subtitle: item.subtitle || "Impact Initiative",
+                subtitle: item.subtitle || "",
                 description: item.description,
                 baseImage: item.baseImage || item.icon || "/impact-gallery/gallery_education_base_1779805934541.png",
                 revealImage: item.revealImage || item.icon || "/impact-gallery/gallery_education_reveal_1779805956148.png",
-                stat: item.metricCount || "100+",
-                statLabel: item.statLabel || "Impact Reached",
+                stat: item.metricCount || "",
+                statLabel: item.statLabel || "",
                 tags: item.tags ? item.tags.split(",").map(t => t.trim()) : [],
                 accentColor: item.accentColor || "rgba(245, 158, 11, 0.18)",
                 enabled: !item.deleted
@@ -104,7 +115,7 @@ function ImpactShowcase() {
         style={{ background: "#080810", color: "#ffffff" }}
       >
         <div className="w-12 h-12 rounded-full border-t-2 border-t-amber-500 animate-spin" />
-        <p className="text-xs uppercase tracking-[0.2em] text-gray-400">Loading Cinematic Showcase...</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-gray-400">Loading...</p>
       </div>
     );
   }
@@ -136,7 +147,7 @@ function ImpactShowcase() {
 
         {/* ── 2. STATS BAR ── */}
         {config.stats?.enabled !== false && (
-          <GalleryStats config={config.stats} />
+          <GalleryStats config={config.stats} stats={impactStats} />
         )}
 
         {/* ── 3. SECTION TITLE ── */}
@@ -154,7 +165,7 @@ function ImpactShowcase() {
                   className="text-[10px] font-bold uppercase tracking-[0.4em] whitespace-nowrap"
                   style={{ color: "rgba(245,158,11,0.5)" }}
                 >
-                  {config.galleryTitle?.eyebrow || "Interactive Gallery"}
+                  {config.galleryTitle?.eyebrow || defaultShowcaseConfig.galleryTitle.eyebrow}
                 </motion.span>
                 <div className="h-px flex-1" style={{ background: "rgba(255,255,255,0.06)" }} />
               </div>
@@ -173,7 +184,7 @@ function ImpactShowcase() {
                   backgroundClip: "text",
                 }}
               >
-                {config.galleryTitle?.title || "Stories Beneath the Surface"}
+                {config.galleryTitle?.title || defaultShowcaseConfig.galleryTitle.title}
               </motion.h2>
 
               <motion.p
@@ -184,7 +195,7 @@ function ImpactShowcase() {
                 className="text-sm sm:text-base leading-relaxed max-w-2xl"
                 style={{ color: "rgba(255,255,255,0.4)" }}
               >
-                {config.galleryTitle?.description || "Move your cursor across each image. What lies beneath is the transformation your support has made possible — hidden in plain sight, waiting to be revealed."}
+                {config.galleryTitle?.description || defaultShowcaseConfig.galleryTitle.description}
               </motion.p>
             </div>
           </section>
@@ -228,7 +239,7 @@ function ImpactShowcase() {
               className="text-center mt-10 text-[10px] uppercase tracking-[0.3em]"
               style={{ color: "rgba(255,255,255,0.2)" }}
             >
-              On touch devices — tap and drag over the image to reveal
+              On a phone, touch and drag over a photo to see the second one
             </motion.p>
           </div>
         </section>

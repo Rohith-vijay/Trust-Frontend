@@ -5,21 +5,35 @@ import { premiumEase } from "../../constants/motionVariants";
 /**
  * GalleryStats
  * -----------------------------------------------------------------------------
- * Horizontal stats bar dynamically driven by config.
+ * Horizontal stats bar. Numbers come from the live impact counters (`stats`),
+ * never from saved page text; `config` only controls the heading.
  */
-function GalleryStats({ config }) {
+const LABELS = [
+  [/student/i, "Students in free tuition"],
+  [/water/i, "Litres of clean water"],
+  [/tree/i, "Trees planted"],
+  [/patient/i, "Patients helped"],
+  [/carriage/i, "Carriages donated"],
+];
+
+const labelFor = (category = "") =>
+  LABELS.find(([pattern]) => pattern.test(category))?.[1] || category;
+
+function GalleryStats({ config, stats = [] }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
-  const statsItems = config?.items || [
-    { value: "12,400+", label: "Children Educated" },
-    { value: "80+",     label: "Villages Reached"  },
-    { value: "38,000+", label: "Patients Treated"  },
-    { value: "200+",    label: "Communities"       },
-    { value: "5,200+",  label: "Women Empowered"   },
-  ];
+  const statsItems = stats
+    .filter((s) => Number(s.currentValue) > 0)
+    .map((s) => ({
+      id: s.id,
+      value: Number(s.currentValue).toLocaleString("en-IN"),
+      label: labelFor(s.category),
+    }));
 
-  const eyebrow = config?.eyebrow || "Numbers that speak";
+  const eyebrow = config?.eyebrow || "Our work so far";
+
+  if (statsItems.length === 0) return null;
 
   return (
     <section

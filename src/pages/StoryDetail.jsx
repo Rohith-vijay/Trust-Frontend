@@ -16,7 +16,7 @@ import PlayCircleOutlineIcon from "@mui/icons-material/PlayCircleOutlineOutlined
 import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import CloseIcon from "@mui/icons-material/Close";
-import { decodeText, resolveMediaUrl } from "../utils";
+import { decodeText, resolveMediaUrl, toMetaDescription, updatePageSEO } from "../utils";
 
 import { safeHtml } from "../utils/safeHtml";
 export default function StoryDetail() {
@@ -65,6 +65,10 @@ export default function StoryDetail() {
     fetchStory();
     return () => { ignore = true; };
   }, [id]);
+
+  useEffect(() => {
+    if (story) updatePageSEO(decodeText(story.title).trim(), toMetaDescription(story.description), `/stories/${id}`);
+  }, [story, id]);
 
   if (loading) return <DetailSkeleton />;
 

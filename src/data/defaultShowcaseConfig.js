@@ -1,106 +1,101 @@
 /**
  * Default Impact Showcase Configuration
  * -----------------------------------------------------------------------------
- * This acts as the default fallback config in case the database key
- * IMPACT_SHOWCASE_CONFIG is not yet present or is unset.
+ * Used until IMPACT_SHOWCASE_CONFIG / showcase cards are saved from the admin panel.
+ * Only put facts here that the Trust can prove: real photos, real dates, real counts.
+ * The numbers bar is NOT configured here; it shows the live impact counters
+ * (see `fallbackImpactStats` for the values used if those cannot be loaded).
  */
+const CLOUD = "https://res.cloudinary.com/ddanrt1pn/image/upload/w_1200,h_750,c_fill,g_auto,q_auto,f_auto";
+
+/** Last known impact counters (25 December 2026), same shape as GET /impact-stats. */
+export const fallbackImpactStats = [
+  { id: "students", category: "Students", currentValue: 60 },
+  { id: "water", category: "Liters of water", currentValue: 200000 },
+  { id: "trees", category: "Trees", currentValue: 110 },
+  { id: "patients", category: "Patients helped", currentValue: 100 },
+  { id: "carriages", category: "Carriages", currentValue: 50 }
+];
+
 export const defaultShowcaseConfig = {
   hero: {
     enabled: true,
     eyebrow: "K.V.G. Shanmuka Sai Charitable Trust",
     titlePart1: "Impact",
     titlePart2: "Showcase",
-    description: "Hover over each image to reveal the transformation behind it. Real stories. Real lives changed. Seen through our eyes.",
+    description: "Real photos of our work in and around Harischandrapuram, Andhra Pradesh, since the Trust began in October 2025.",
     scrollLabel: "Scroll to explore"
   },
   stats: {
     enabled: true,
-    items: [
-      { id: "1", value: "12,400+", label: "Children Educated", prefix: "" },
-      { id: "2", value: "38,000+", label: "Patients Treated", prefix: "" },
-      { id: "3", value: "80+", label: "Villages Transformed", prefix: "" },
-      { id: "4", value: "5,200+", label: "Women Empowered", prefix: "" }
-    ]
+    eyebrow: "Our work so far"
   },
   galleryTitle: {
     enabled: true,
-    eyebrow: "Interactive Gallery",
-    title: "Stories Beneath the Surface",
-    description: "Move your cursor across each image. What lies beneath is the transformation your support has made possible — hidden in plain sight, waiting to be revealed."
+    eyebrow: "Photo Gallery",
+    title: "What we have done so far",
+    description: "Every photo here was taken at our own events. Move your cursor over a photo to see a second one from the same work."
   },
   cards: [
     {
       id: "education",
       enabled: true,
-      baseImage: "/impact-gallery/gallery_education_base_1779805934541.png",
-      revealImage: "/impact-gallery/gallery_education_reveal_1779805956148.png",
-      title: "Lighting the Path to Knowledge",
-      subtitle: "Education Initiative",
-      description: "Every child deserves a classroom, a mentor, and a future. Our education programs have placed thousands of rural children in structured learning environments — from primary schooling to vocational training.",
-      stat: "12,400+",
-      statLabel: "Children Educated",
-      tags: ["Education", "Rural Outreach", "Youth"],
+      baseImage: `${CLOUD}/v1786709544/WhatsApp_Image_2026-08-14_at_17.40.58_gvrthb.jpg`,
+      revealImage: `${CLOUD}/v1786728169/trust_platform/pp8wfco3we9gyx2omzul.jpg`,
+      title: "Free tuition for village children",
+      subtitle: "Education",
+      description: "Since 31 October 2025 we have run a free tuition point in Harischandrapuram. Children get study help, learning material and guidance after school, at no cost to their families.",
+      stat: "60",
+      statLabel: "Students",
+      tags: ["Education", "Harischandrapuram"],
       accentColor: "rgba(245, 158, 11, 0.18)"
     },
     {
       id: "water",
       enabled: true,
-      baseImage: "/impact-gallery/gallery_water_base_1779805977777.png",
-      revealImage: "/impact-gallery/gallery_water_reveal_1779805998080.png",
-      title: "When Water Flows, Life Follows",
-      subtitle: "Clean Water Mission",
-      description: "Clean water transforms entire communities. We have installed hand pumps, purification units, and rainwater harvesting systems across 80+ villages — ending the daily walk for survival.",
-      stat: "80+",
-      statLabel: "Villages Reached",
-      tags: ["Water", "Sustainability", "Infrastructure"],
+      baseImage: `${CLOUD}/v1778919972/WhatsApp_Image_2026-05-16_at_13.54.53_filbcs.jpg`,
+      revealImage: `${CLOUD}/v1780245144/WhatsApp_Image_2026-05-31_at_21.32.28_1_aqy1wy.jpg`,
+      title: "Clean drinking water, close to home",
+      subtitle: "Drinking Water",
+      description: "Many families used to travel about 2 km for drinking water. On 12 December 2025 we opened a water filtration plant in Harischandrapuram.",
+      stat: "2,00,000",
+      statLabel: "Litres of water",
+      tags: ["Water", "Harischandrapuram"],
       accentColor: "rgba(56, 189, 248, 0.18)"
     },
     {
       id: "health",
       enabled: true,
-      baseImage: "/impact-gallery/gallery_health_base_1779806022982.png",
-      revealImage: "/impact-gallery/gallery_health_reveal_1779806043463.png",
-      title: "Healing Where It Matters Most",
-      subtitle: "Healthcare Access",
-      description: "Our mobile medical camps and rural clinics have made primary healthcare accessible to the most remote communities — offering free checkups, medicines, and specialist consultations.",
-      stat: "38,000+",
-      statLabel: "Patients Treated",
-      tags: ["Healthcare", "Medical Camps", "Wellness"],
+      baseImage: `${CLOUD}/v1797948959/DSC04606_feymjl.jpg`,
+      revealImage: `${CLOUD}/v1797949308/DSC04568_fumwmi.jpg`,
+      title: "Free medical camp",
+      subtitle: "Healthcare",
+      description: "On 30 October 2026, specialists from Aditya MediCare Hospitals saw patients in Harischandrapuram. Consultations, heart scans, ECGs, health checks and medicines were all free.",
+      stat: "100+",
+      statLabel: "Patients helped",
+      tags: ["Healthcare", "Medical Camp"],
       accentColor: "rgba(52, 211, 153, 0.18)"
     },
     {
-      id: "community",
+      id: "trees",
       enabled: true,
-      baseImage: "/impact-gallery/gallery_community_base_1779806066469.png",
-      revealImage: "/impact-gallery/gallery_community_reveal_1779806091741.png",
-      title: "Communities Built on Trust",
-      subtitle: "Rural Development",
-      description: "Sustainable change starts at the grassroots. We empower villages through infrastructure development, local governance support, and cultural programs that bring communities together.",
-      stat: "200+",
-      statLabel: "Communities Impacted",
-      tags: ["Community", "Development", "Culture"],
-      accentColor: "rgba(176, 122, 63, 0.18)"
-    },
-    {
-      id: "women",
-      enabled: true,
-      baseImage: "/impact-gallery/gallery_women_base_1779806111914.png",
-      revealImage: "/impact-gallery/gallery_women_reveal_1779806136343.png",
-      title: "Empowering Women, Uplifting Families",
-      subtitle: "Women's Empowerment",
-      description: "When women thrive, families flourish. Our self-help group network provides skills training, micro-financing, and mentorship — transforming vulnerable women into confident community leaders.",
-      stat: "5,200+",
-      statLabel: "Women Empowered",
-      tags: ["Women", "Empowerment", "Livelihood"],
-      accentColor: "rgba(232, 121, 249, 0.18)"
+      baseImage: `${CLOUD}/v1780307934/trust_platform/d96uvmfryonm7eghvoos.jpg`,
+      revealImage: `${CLOUD}/v1780307953/trust_platform/dme4otmc42cbqn7exflo.jpg`,
+      title: "Trees planted and looked after",
+      subtitle: "Environment",
+      description: "The Trust's first activity was a tree plantation drive across the village on 30 October 2025. We continue to water and care for the trees we planted.",
+      stat: "110",
+      statLabel: "Trees",
+      tags: ["Environment", "Tree Plantation"],
+      accentColor: "rgba(132, 204, 22, 0.18)"
     }
   ],
   footerCta: {
     enabled: true,
-    subtitle: "Be Part of the Transformation",
-    title: "Your Trust Powers Their Tomorrow",
-    description: "Every metric achieved and every story revealed is the direct result of collective kindness. Help us continue our mission of bringing hope, clean water, and education to those who need it most.",
-    btnText: "Empower a Life Today",
+    subtitle: "Be part of this work",
+    title: "Help us do more in our villages",
+    description: "Your donation supports free tuition, clean drinking water, medical camps, food support and tree planting.",
+    btnText: "Donate Now",
     btnLink: "/donation"
   }
 };

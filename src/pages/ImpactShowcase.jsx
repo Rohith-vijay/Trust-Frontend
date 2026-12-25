@@ -239,7 +239,7 @@ function ImpactShowcase() {
               className="text-center mt-10 text-[10px] uppercase tracking-[0.3em]"
               style={{ color: "rgba(255,255,255,0.2)" }}
             >
-              On a phone, touch and drag over a photo to see the second one
+              On a phone, touch and drag over a photo to see the one beneath it
             </motion.p>
           </div>
         </section>

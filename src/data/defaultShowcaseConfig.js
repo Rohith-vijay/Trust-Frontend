@@ -34,14 +34,14 @@ export const defaultShowcaseConfig = {
     enabled: true,
     eyebrow: "Photo Gallery",
     title: "What we have done so far",
-    description: "Every photo here was taken at our own events. Move your cursor over a photo to see a second one from the same work."
+    description: "These are our own photos. Move your cursor over a photo to see the one beneath it."
   },
   cards: [
     {
       id: "education",
       enabled: true,
       baseImage: `${CLOUD}/v1786709544/WhatsApp_Image_2026-08-14_at_17.40.58_gvrthb.jpg`,
-      revealImage: `${CLOUD}/v1786728169/trust_platform/pp8wfco3we9gyx2omzul.jpg`,
+      revealImage: `${CLOUD}/v1786731080/trust_platform/ogsfqjseu1ghhqo2ezny.jpg`,
       title: "Free tuition for village children",
       subtitle: "Education",
       description: "Since 31 October 2025 we have run a free tuition point in Harischandrapuram. Children get study help, learning material and guidance after school, at no cost to their families.",

@@ -41,7 +41,7 @@ export const defaultShowcaseConfig = {
       id: "education",
       enabled: true,
       baseImage: `${CLOUD}/v1786709544/WhatsApp_Image_2026-08-14_at_17.40.58_gvrthb.jpg`,
-      revealImage: `${CLOUD}/v1786731080/trust_platform/ogsfqjseu1ghhqo2ezny.jpg`,
+      revealImage: "https://res.cloudinary.com/ddanrt1pn/image/upload/c_limit,w_1200,q_auto,f_auto/v1786731080/trust_platform/ogsfqjseu1ghhqo2ezny.jpg",
       title: "Free tuition for village children",
       subtitle: "Education",
       description: "Since 31 October 2025 we have run a free tuition point in Harischandrapuram. Children get study help, learning material and guidance after school, at no cost to their families.",

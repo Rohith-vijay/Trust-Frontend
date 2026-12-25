@@ -5,6 +5,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
     <meta charset="UTF-8" />
+    <script>
+      // During a deploy a script request can briefly be answered with the HTML page, and the
+      // browser then keeps that wrong copy for hours (blank page). If one of our files fails to
+      // load, download fresh copies and reload, at most 3 times.
+      (function () {
+        var KEY = "asset-recovery", busy = false;
+        function recover() {
+          if (busy) return;
+          busy = true;
+          var tries;
+          try {
+            tries = Number(sessionStorage.getItem(KEY) || 0);
+            if (tries >= 3) return;
+            sessionStorage.setItem(KEY, String(tries + 1));
+          } catch (e) { return; }
+          setTimeout(function () {
+            var nodes = document.querySelectorAll('script[src*="/assets/"], link[href*="/assets/"]');
+            Promise.all(Array.prototype.map.call(nodes, function (n) {
+              return fetch(n.src || n.href, { cache: "reload" }).catch(function () {});
+            })).then(function () { location.reload(); });
+          }, tries * 3000);
+        }
+        window.addEventListener("error", function (e) {
+          var t = e.target, url = t && (t.tagName === "SCRIPT" ? t.src : t.tagName === "LINK" ? t.href : "");
+          if (url && url.indexOf(location.origin + "/assets/") === 0) recover();
+        }, true);
+        window.addEventListener("vite:preloadError", recover);
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            var root = document.getElementById("root");
+            if (!busy && root && root.childElementCount) try { sessionStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+          }, 10000);
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Metadata -->
